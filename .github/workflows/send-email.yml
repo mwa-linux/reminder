@@ -1,0 +1,22 @@
+name: Daily Email
+
+on:
+  schedule:
+    - cron: "30 11 * * *" # 11:30 UTC = 5:00 PM IST
+  workflow_dispatch:
+
+jobs:
+  email:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send email
+        uses: dawidd6/action-send-mail@v3
+        with:
+          server_address: smtp.gmail.com
+          server_port: 587
+          username: ${{ secrets.EMAIL_USER }}
+          password: ${{ secrets.EMAIL_PASS }}
+          subject: Scheduled GitHub Email
+          to: ${{ secrets.EMAIL_TO }}
+          from: ${{ secrets.EMAIL_USER }}
+          body: Automated message from GitHub Actions.
